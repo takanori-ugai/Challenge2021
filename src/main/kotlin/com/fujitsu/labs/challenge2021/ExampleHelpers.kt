@@ -99,9 +99,13 @@ object ExampleHelpers {
         // Should we process historic revisions or only current ones?
         val onlyCurrentRevisions: Boolean
         when (DUMP_FILE_MODE) {
-            DumpProcessingMode.ALL_REVS, DumpProcessingMode.ALL_REVS_WITH_DAILIES -> onlyCurrentRevisions = false
-            DumpProcessingMode.CURRENT_REVS, DumpProcessingMode.CURRENT_REVS_WITH_DAILIES, DumpProcessingMode.JSON, DumpProcessingMode.JUST_ONE_DAILY_FOR_TEST ->
+            DumpProcessingMode.ALL_REVS, DumpProcessingMode.ALL_REVS_WITH_DAILIES -> {
+                onlyCurrentRevisions = false
+            }
+
+            DumpProcessingMode.CURRENT_REVS, DumpProcessingMode.CURRENT_REVS_WITH_DAILIES, DumpProcessingMode.JSON, DumpProcessingMode.JUST_ONE_DAILY_FOR_TEST -> {
                 onlyCurrentRevisions = true
+            }
         }
 
         // Subscribe to the most recent entity documents of type wikibase item:
@@ -125,10 +129,12 @@ object ExampleHelpers {
         try {
             // Start processing (may trigger downloads where needed):
             when (DUMP_FILE_MODE) {
-                DumpProcessingMode.ALL_REVS, DumpProcessingMode.CURRENT_REVS ->
+                DumpProcessingMode.ALL_REVS, DumpProcessingMode.CURRENT_REVS -> {
                     dumpFile =
                         dumpProcessingController
                             .getMostRecentDump(DumpContentType.FULL)
+                }
+
                 DumpProcessingMode.ALL_REVS_WITH_DAILIES, DumpProcessingMode.CURRENT_REVS_WITH_DAILIES -> {
                     val fullDumpFile: MwDumpFile =
                         dumpProcessingController
@@ -143,14 +149,18 @@ object ExampleHelpers {
                     )
                     dumpProcessingController.processAllRecentRevisionDumps()
                 }
-                DumpProcessingMode.JSON ->
+
+                DumpProcessingMode.JSON -> {
                     dumpFile =
                         dumpProcessingController
                             .getMostRecentDump(DumpContentType.JSON)
-                DumpProcessingMode.JUST_ONE_DAILY_FOR_TEST ->
+                }
+
+                DumpProcessingMode.JUST_ONE_DAILY_FOR_TEST -> {
                     dumpFile =
                         dumpProcessingController
                             .getMostRecentDump(DumpContentType.DAILY)
+                }
             }
             if (dumpFile != null) {
                 lastDumpFileName = (
