@@ -71,6 +71,7 @@ ktlint {
     verbose.set(
         true,
     )
+    version.set("2.0.0")
     outputToConsole.set(
         true,
     )
